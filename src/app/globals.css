@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f0eee8;
+  --bg-elevated: #ffffff;
+  --border-subtle: #e6e3db;
+  --border-strong: #d5d1c7;
+
+  --text-primary: #1f2933;
+  --text-secondary: #5e6b76;
+  --text-muted: #8a96a1;
+
+  --accent-primary: #5b8a8a;
+  --accent-primary-hover: #4b7777;
+  --accent-primary-soft: #e7f2f1;
+  --accent-primary-text: #2f5c5c;
+
+  --pastel-income: #4e9a74;
+  --pastel-income-bg: #e8f5ee;
+  --pastel-expense: #cf6f68;
+  --pastel-expense-bg: #fceceb;
+  --pastel-primer: #5c82a6;
+  --pastel-primer-bg: #ebf2f8;
+  --pastel-sekunder: #c78a52;
+  --pastel-sekunder-bg: #fbf2e8;
+  --pastel-tersier: #74809e;
+  --pastel-tersier-bg: #eff1f7;
+  --pastel-warning: #c49032;
+  --pastel-warning-bg: #fcf5e6;
+  --pastel-transfer: #5b8a8a;
+  --pastel-transfer-bg: #e7f2f1;
+
+  --shadow-card: 0 1px 2px rgba(25, 32, 38, 0.04), 0 1px 1px rgba(25, 32, 38, 0.02);
+  --shadow-hover: 0 8px 24px rgba(25, 32, 38, 0.07);
+  --shadow-modal: 0 24px 60px rgba(20, 28, 36, 0.16);
+}
+
+.dark {
+  --bg-canvas: #131618;
+  --bg-surface: #1b2023;
+  --bg-subtle: #232a2e;
+  --bg-elevated: #20262a;
+  --border-subtle: #2d353a;
+  --border-strong: #3b454c;
+
+  --text-primary: #eef1f4;
+  --text-secondary: #9ca8b3;
+  --text-muted: #707e8a;
+
+  --accent-primary: #7ab3b0;
+  --accent-primary-hover: #8cc2bf;
+  --accent-primary-soft: #1d3232;
+  --accent-primary-text: #a2d4d1;
+
+  --pastel-income: #74c19b;
+  --pastel-income-bg: #182e24;
+  --pastel-expense: #e8928b;
+  --pastel-expense-bg: #331f20;
+  --pastel-primer: #86b0d6;
+  --pastel-primer-bg: #1b2b39;
+  --pastel-sekunder: #e2ad79;
+  --pastel-sekunder-bg: #32261a;
+  --pastel-tersier: #a0abc7;
+  --pastel-tersier-bg: #232834;
+  --pastel-warning: #e3b86a;
+  --pastel-warning-bg: #302616;
+  --pastel-transfer: #7ab3b0;
+  --pastel-transfer-bg: #1d3232;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-border-subtle: var(--border-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-soft: var(--accent-primary-soft);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer components {
+  .sohegi-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .sohegi-card-interactive:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-strong);
+  }
+
+  .sohegi-input {
+    width: 100%;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .sohegi-input:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-primary-soft);
+  }
+
+  .sohegi-input::placeholder {
+    color: var(--text-muted);
+  }
+}
+
+/* Smooth subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-up {
+    animation: fadeUp 0.24s ease-out both;
+  }
+
+  .animate-modal-in {
+    animation: modalIn 0.2s ease-out both;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

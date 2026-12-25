@@ -1,0 +1,18 @@
+{
+  "name": "SOHEGI — Keuangan Rumah Tangga",
+  "short_name": "SOHEGI",
+  "description": "Aplikasi pencatatan pemasukan, pengeluaran kebutuhan Primer & Sekunder, anggaran siklus gajian, dan laporan PDF/XLSX keluarga.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#5B8A8A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/sohegi-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
