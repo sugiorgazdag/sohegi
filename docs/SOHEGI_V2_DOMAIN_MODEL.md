@@ -169,8 +169,8 @@ All permissions below are further constrained by scope ownership, active househo
 | Read shared household wallets and transactions | Yes | Yes |
 | Create shared transactions | Yes | Yes |
 | Edit **any** shared household transaction | Yes | **Yes** |
-| Soft-delete shared transaction | Yes, any | Own transactions only (conservative default) |
-| Restore shared transaction | Yes, any | Own deleted transactions only (conservative default) |
+| Soft-delete shared transaction | Yes, any | Own transactions only |
+| Restore shared transaction | Yes, any | Own deleted transactions only |
 | Create/edit shared categories | Yes | Yes |
 | Create/edit shared budgets | Yes | Yes |
 | Create/edit shared savings goals | Yes | Yes |
@@ -211,7 +211,7 @@ All permissions below are further constrained by scope ownership, active househo
 
 ## 10. Product decisions still requiring confirmation before implementation
 
-1. Should Member be allowed to soft-delete and restore **any** shared transaction, or only their own? Current conservative default: own only.
+1. Should Member be allowed to soft-delete and restore **any** shared transaction, or only their own? Confirmed decision: own only.
 2. Can transfers move money between personal and shared wallets, or only between wallets of the same scope? Current safe default: same scope only.
 3. Are household audit logs for Admin only + Member own events acceptable? Current default: yes.
 4. Should all active members see every shared wallet? Current default: yes; wallet-level private sharing is out of scope for v2 launch.
