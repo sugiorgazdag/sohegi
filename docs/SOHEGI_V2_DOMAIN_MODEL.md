@@ -209,11 +209,11 @@ All permissions below are further constrained by scope ownership, active househo
 - Use server/database transactions for multi-row financial writes; do not update balances directly from browser code.
 - Automated RLS tests must cover two users in one household, two users in separate households, personal-vs-shared isolation, removed-member access, role escalation, and IDOR attempts.
 
-## 10. Product decisions still requiring confirmation before implementation
+## 10. Confirmed implementation defaults
 
 1. **Member deletion/restore:** confirmed — own shared transactions only; Admin can delete/restore any shared transaction.
 2. **Transfer scope:** launch default is same-scope transfers only; personal-to-shared transfers are deferred.
 3. **Audit visibility:** Admin sees all household audit events; Member sees only their own actor events.
 4. **Shared wallets:** all active household members can see all shared wallets; wallet-level private sharing is out of scope for v2 launch.
 
-No production schema has been changed by this design document. Create migrations only after the remaining policy decisions are confirmed and reviewed.
+No production schema has been changed by this design document. The product rules above are confirmed; implementation must still pass schema review, migration-baseline reconciliation, and isolated RLS/ledger tests before any production rollout.
