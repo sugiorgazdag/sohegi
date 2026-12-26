@@ -184,7 +184,7 @@ All permissions below are further constrained by scope ownership, active househo
 
 **Interpretation of "Member can edit all transactions":** applies to shared transactions in the one household only. It does not grant access to another user's personal transactions. Every edit stores actor, timestamp, and before/after audit metadata.
 
-**Deletion policy:** Member may soft-delete only transactions they created; Admin may soft-delete any shared transaction. This is a conservative default because the decision explicitly granted all-edit rights but did not grant all-delete rights. Confirm before coding if Member should also delete any shared transaction.
+**Deletion policy (confirmed):** Member may soft-delete and restore only shared transactions they created; Admin may soft-delete and restore any shared household transaction.
 
 ## 8. Audit log visibility and integrity
 
@@ -211,9 +211,9 @@ All permissions below are further constrained by scope ownership, active househo
 
 ## 10. Product decisions still requiring confirmation before implementation
 
-1. Should Member be allowed to soft-delete and restore **any** shared transaction, or only their own? Confirmed decision: own only.
-2. Can transfers move money between personal and shared wallets, or only between wallets of the same scope? Current safe default: same scope only.
-3. Are household audit logs for Admin only + Member own events acceptable? Current default: yes.
-4. Should all active members see every shared wallet? Current default: yes; wallet-level private sharing is out of scope for v2 launch.
+1. **Member deletion/restore:** confirmed — own shared transactions only; Admin can delete/restore any shared transaction.
+2. **Transfer scope:** launch default is same-scope transfers only; personal-to-shared transfers are deferred.
+3. **Audit visibility:** Admin sees all household audit events; Member sees only their own actor events.
+4. **Shared wallets:** all active household members can see all shared wallets; wallet-level private sharing is out of scope for v2 launch.
 
 No production schema has been changed by this design document. Create migrations only after the remaining policy decisions are confirmed and reviewed.
